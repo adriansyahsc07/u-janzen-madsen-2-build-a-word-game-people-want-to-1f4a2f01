@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Tide — the beach word game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="sky">
+  <header>
+    <h1>WORD TIDE</h1>
+    <p class="tagline">The tide washes in nine letters. Spell words before it goes out.</p>
+  </header>
+
+  <div id="hud">
+    <div class="hud-box"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+    <div class="hud-box"><span class="hud-label">Time</span><span id="timer" class="hud-value">1:30</span></div>
+    <div class="hud-box"><span class="hud-label">Combo</span><span id="combo" class="hud-value">—</span></div>
+    <div class="hud-box"><span class="hud-label">Words</span><span id="wordCount" class="hud-value">0</span></div>
+    <button id="helpBtn" class="small-btn" type="button">? How to play</button>
+  </div>
+
+  <p id="feedback" class="feedback info" role="status" aria-live="polite">Pick letters to spell a word, then press Enter.</p>
+
+  <div id="trayRow">
+    <div id="tray" aria-label="Your word"></div>
+    <div id="trayButtons">
+      <button id="submitBtn" class="big-btn" type="button">Submit word ⏎</button>
+      <button id="clearBtn" class="small-btn" type="button">Clear (Esc)</button>
+    </div>
+  </div>
+
+  <div id="beach" aria-label="Letters on the beach"></div>
+
+  <div id="foundWrap">
+    <span class="found-label">Words the tide gave you:</span>
+    <div id="found"></div>
+  </div>
+</div>
+
+<div id="howtoOverlay" class="overlay">
+  <div class="panel">
+    <h2>How to play Word Tide</h2>
+    <ul class="rules">
+      <li><strong>The tide washes in 9 letter tiles.</strong> Click tiles — or type letters — to build a word of 3 or more letters on your tray.</li>
+      <li><strong>Submit with Enter</strong> (or the Submit button). A word scores its <strong>length squared × 10</strong>: a 5-letter word is worth 250.</li>
+      <li><strong>The twist:</strong> when a word is accepted, its tiles wash away and the tide brings fresh letters — the beach is never the same twice, and it always hides at least one word.</li>
+      <li><strong>Combos:</strong> submit another word within 6 seconds and your combo grows — each combo step adds +25.</li>
+      <li><strong>You have 90 seconds.</strong> Backspace removes a letter, Esc clears the tray. Long words win: hunt for 6, 7 and 8 letters!</li>
+    </ul>
+    <button id="startBtn" class="big-btn" type="button">Start the round</button>
+  </div>
+</div>
+
+<div id="endOverlay" class="overlay hidden">
+  <div class="panel">
+    <h2>The tide has gone out!</h2>
+    <p class="final-score">Final score: <span id="finalScore">0</span></p>
+    <p id="bestLine">Best word: —</p>
+    <p id="foundLine">Words found: 0</p>
+    <div id="endWords"></div>
+    <button id="playAgainBtn" class="big-btn" type="button">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
